@@ -9,9 +9,13 @@ from kitchen.forms import CookSearchForm
 
 def index(request):
     avaible_cooks = Cook.objects.count()
+    avaible_dishes = Dish.objects.count()
+    avaible_dishtypes = DishType.objects.count()
 
     context = {
         'avaible_cooks': avaible_cooks,
+        'avaible_dishes': avaible_dishes,
+        'avaible_dishtypes': avaible_dishtypes
     }
 
     return render(request, 'kitchen/index.html', context=context)
@@ -72,7 +76,8 @@ class CookCreateView(LoginRequiredMixin, generic.CreateView):
         'username',
         'email',
         'first_name',
-        'last_name'
+        'last_name',
+        'password'
     ]
     template_name = 'kitchen/cook_form.html'
     success_url = reverse_lazy('kitchen:cook-list')
