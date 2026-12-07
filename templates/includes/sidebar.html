@@ -38,4 +38,13 @@
       </ul>
     </details>
   </li>
+
+  {% if not user.is_authenticated %}
+    <li class="list-group-item">
+      <form method="post" action="{% url 'login' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link nav-link">Login</button>
+      </form>
+    </li>
+  {% endif %}
 </ul>

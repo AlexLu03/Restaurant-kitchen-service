@@ -4,7 +4,7 @@ from django.views import generic
 from kitchen.models import Cook, Dish, DishType
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
-from kitchen.forms import CookSearchForm
+from kitchen.forms import CookCreationForm, CookSearchForm
 
 
 def index(request):
@@ -71,14 +71,7 @@ class DishTypeListView(LoginRequiredMixin, generic.ListView):
 
 class CookCreateView(LoginRequiredMixin, generic.CreateView):
     model = Cook
-    fields = [
-        'years_of_experience',
-        'username',
-        'email',
-        'first_name',
-        'last_name',
-        'password'
-    ]
+    form_class = CookCreationForm
     template_name = 'kitchen/cook_form.html'
     success_url = reverse_lazy('kitchen:cook-list')
 

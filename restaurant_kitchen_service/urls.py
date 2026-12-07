@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-
+from django.conf import settings
 from kitchen.views import index
 
 urlpatterns = [
@@ -25,3 +25,8 @@ urlpatterns = [
     path('', index, name='index'),
     path('kitchen/', include('kitchen.urls')),
 ]
+
+if settings.DEBUG:
+    urlpatterns.append(
+        path('__debug__/', include('debug_toolbar.urls'))
+    )

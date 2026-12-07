@@ -28,10 +28,24 @@ class ViewsTests(TestCase):
             years_of_experience=3
         )
 
+        DishType.objects.create(
+            name='Appetizer'
+        )
+
+        Dish.objects.create(
+            name='Test Dish 2',
+            description='Test Description 2',
+            price=99.99,
+            dish_type=DishType.objects.get(name='Appetizer'),
+            cooks=[Cook.objects.get(username='testuser2')]
+        )
+
         response = self.client.get(reverse('index'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['avaible_cooks'], 2)
+        self.assertEqual(response.context['available_cooks'], 2)
+        self.assertEqual(response.context['available_dishes'], 1)
+        self.assertEqual(response.context['available_dish_types'], 1)
 
     def test_cooks_list_search_by_login(self):
         self.client.force_login(self.user)
@@ -105,12 +119,15 @@ class ViewsTests(TestCase):
 
     def test_cook_create_view(self):
         self.client.force_login(self.user)
+        password = 'Password@123'
         form_data = {
             'username': 'new_cook',
             'first_name': 'New',
             'last_name': 'Cook',
             'email': 'new_cook@example.com',
             'years_of_experience': 3,
+            'password1': 'password',
+            'password2': 'password',
         }
 
         response = self.client.post(
@@ -120,6 +137,9 @@ class ViewsTests(TestCase):
 
         self.assertRedirects(response, reverse('kitchen:cook-list'))
         self.assertTrue(Cook.objects.filter(username='new_cook').exists())
+        cook = Cook.objects.get(username='new_cook')
+        self.assertTrue(cook.check_password('password'))
+        self.assertNotEqual(cook.password, password)
 
     def test_cook_search_filters(self):
         self.client.force_login(self.user)
