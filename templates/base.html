@@ -32,11 +32,15 @@
             {% if user.is_authenticated %}
               <li class="nav-item ml-md-3">
                 <span class="nav-link text-light">{{ user.username }}</span>
-                <form method="post" action="{% url 'logout' %}" class="d-inline">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-link nav-link">Logout</button>
-                </form>
               </li>
+              {% if user %}
+                <li>
+                  <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link nav-link">Logout</button>
+                  </form>
+                </li>
+              {% endif %}
             {% endif %}
           </ul>
         </div>
