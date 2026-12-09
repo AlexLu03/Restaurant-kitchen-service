@@ -21,5 +21,5 @@ class Dish(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField()
     price = models.DecimalField(max_digits=8, decimal_places=2)
-    dish_type = models.ForeignKey(DishType, on_delete=models.CASCADE)
+    dish_type = models.ForeignKey(DishType, on_delete=models.PROTECT)
     cooks = models.ManyToManyField(Cook, related_name='dishes')

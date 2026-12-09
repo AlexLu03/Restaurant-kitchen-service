@@ -1,21 +1,23 @@
-from django.shortcuts import render
+
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from kitchen.models import Cook, Dish, DishType
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.decorators import login_required
 from kitchen.forms import CookCreationForm, CookSearchForm
+from django.contrib import messages
+from django.db.models.deletion import ProtectedError
 
 
 def index(request):
-    avaible_cooks = Cook.objects.count()
-    avaible_dishes = Dish.objects.count()
-    avaible_dishtypes = DishType.objects.count()
+    available_cooks = Cook.objects.count()
+    available_dishes = Dish.objects.count()
+    available_dish_types = DishType.objects.count()
 
     context = {
-        'avaible_cooks': avaible_cooks,
-        'avaible_dishes': avaible_dishes,
-        'avaible_dishtypes': avaible_dishtypes
+        'available_cooks': available_cooks,
+        'available_dishes': available_dishes,
+        'available_dish_types': available_dish_types
     }
 
     return render(request, 'kitchen/index.html', context=context)
@@ -111,6 +113,16 @@ class DishTypeDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = DishType
     template_name = 'kitchen/dishtype_confirm_delete.html'
     success_url = reverse_lazy('kitchen:dishtype-list')
+
+    def form_valid(self, form):
+        try:
+            return generic.DeleteView.form_valid(self, form)
+        except ProtectedError:
+            messages.error(
+                self.request,
+                'Cannot delete DishType: It has associated Dishes.'
+            )
+            return redirect(self.get_success_url())
 
 
 class DishTypeUpdateView(LoginRequiredMixin, generic.UpdateView):
