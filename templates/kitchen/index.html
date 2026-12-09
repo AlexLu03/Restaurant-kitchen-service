@@ -13,7 +13,7 @@
       <div class="col-md-4 mb-4">
         <a href="{% url 'kitchen:dishtype-list' %}" class="text-decoration-none">
           <div class="stat-card">
-            <div class="stat-number">{{ avaible_dishtypes }}</div>
+            <div class="stat-number">{{ available_dish_types }}</div>
             <div class="stat-label">Dish Types</div>
             <div class="stat-hint">Menu categories</div>
           </div>
@@ -23,7 +23,7 @@
       <div class="col-md-4 mb-4">
         <a href="{% url 'kitchen:dish-list' %}" class="text-decoration-none">
           <div class="stat-card">
-            <div class="stat-number">{{ avaible_dishes }}</div>
+            <div class="stat-number">{{ available_dishes }}</div>
             <div class="stat-label">Dishes</div>
             <div class="stat-hint">Available positions</div>
           </div>
@@ -33,7 +33,7 @@
       <div class="col-md-4 mb-4">
         <a href="{% url 'kitchen:cook-list' %}" class="text-decoration-none">
           <div class="stat-card">
-            <div class="stat-number">{{ avaible_cooks }}</div>
+            <div class="stat-number">{{ available_cooks }}</div>
             <div class="stat-label">Cooks</div>
             <div class="stat-hint">Kitchen team</div>
           </div>

@@ -37,7 +37,6 @@ class ViewsTests(TestCase):
             description='Test Description 2',
             price=99.99,
             dish_type=DishType.objects.get(name='Appetizer'),
-            cooks=[Cook.objects.get(username='testuser2')]
         )
 
         response = self.client.get(reverse('index'))
