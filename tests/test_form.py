@@ -23,6 +23,16 @@ class CookSearchFormTest(TestCase):
         self.assertEqual(form.cleaned_data['min_experience'], 1)
         self.assertEqual(form.cleaned_data['max_experience'], 10)
 
+    def test_form_rejects_min_experience_greater_than_max(self):
+        form = CookSearchForm(data={
+            'username': '',
+            'min_experience': '8',
+            'max_experience': '3',
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('max_experience', form.errors)
+
     def test_form_reject_invalid_data_in_min_experience(self):
         form = CookSearchForm(data={
             'username': '###',
