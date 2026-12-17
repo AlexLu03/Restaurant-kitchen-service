@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from decimal import Decimal
+from django.core.validators import MinValueValidator
 
 
 class Cook(AbstractUser):
@@ -20,6 +22,13 @@ class DishType(models.Model):
 class Dish(models.Model):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField()
-    price = models.DecimalField(max_digits=8, decimal_places=2)
+    price = models.DecimalField(
+        max_digits=8,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal('0.01'))]
+    )
     dish_type = models.ForeignKey(DishType, on_delete=models.PROTECT)
     cooks = models.ManyToManyField(Cook, related_name='dishes')
+
+    def __str__(self):
+        return self.name

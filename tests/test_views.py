@@ -125,8 +125,8 @@ class ViewsTests(TestCase):
             'last_name': 'Cook',
             'email': 'new_cook@example.com',
             'years_of_experience': 3,
-            'password1': 'password',
-            'password2': 'password',
+            'password1': 'password123@',
+            'password2': 'password123@',
         }
 
         response = self.client.post(
@@ -206,6 +206,44 @@ class ViewsTests(TestCase):
         self.assertTrue(
             dish.cooks.filter(username=self.user.username).exists()
         )
+
+    def test_dish_create_view_rejects_non_positive_price(self):
+        self.client.force_login(self.user)
+        dish_type = DishType.objects.create(name='Price validation type')
+
+        for invalid_price in ('0.00', '-1.00'):
+            with self.subTest(price=invalid_price):
+                dish_name = 'Dish with invalid price {0}'.format(invalid_price)
+                response = self.client.post(
+                    reverse('kitchen:dish-create'),
+                    data={
+                        'name': dish_name,
+                        'description': 'Test description',
+                        'price': invalid_price,
+                        'dish_type': dish_type.pk,
+                        'cooks': [self.user.pk],
+                    },
+                )
+
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('price', response.context['form'].errors)
+                self.assertFalse(Dish.objects.filter(name=dish_name).exists())
+
+    def test_dish_is_created_and_shown_in_list(self):
+        self.client.force_login(self.user)
+        dish_type = DishType.objects.create(name='To Wine')
+
+        Dish.objects.create(
+            name='Test Dish',
+            description='Test Description',
+            price=19.99,
+            dish_type=dish_type,
+        )
+
+        response = self.client.get(reverse('kitchen:dish-list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, dish_type.name)
 
     def test_dish_assign_cook_change(self):
         self.client.force_login(self.user)

@@ -19,6 +19,21 @@ class CookSearchForm(forms.Form):
         min_value=0,
         label='Maximum experience',
     )
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        min_experience = cleaned_data.get('min_experience')
+        max_experience = cleaned_data.get('max_experience')
+        if (
+            min_experience is not None
+            and max_experience is not None
+            and min_experience > max_experience
+        ):
+            self.add_error(
+                'max_experience',
+                'Wrong range of experience values.'
+            )
+        return cleaned_data
 
 
 class CookCreationForm(UserCreationForm):
