@@ -245,6 +245,40 @@ class ViewsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, dish_type.name)
 
+    def test_dish_type_with_dishes_cannot_be_deleted(self):
+        self.client.force_login(self.user)
+        dish_type = DishType.objects.create(name='Used dish type')
+        dish = Dish.objects.create(
+            name='Dish using protected type',
+            description='Test description',
+            price=19.99,
+            dish_type=dish_type,
+        )
+
+        response = self.client.post(
+            reverse('kitchen:dishtype-delete', args=[dish_type.pk]),
+            follow=True,
+        )
+
+        self.assertRedirects(response, reverse('kitchen:dishtype-list'))
+        self.assertTrue(DishType.objects.filter(pk=dish_type.pk).exists())
+        self.assertTrue(Dish.objects.filter(pk=dish.pk).exists())
+        self.assertContains(
+            response,
+            'Cannot delete DishType: It has associated Dishes.',
+        )
+
+    def test_dish_type_without_dishes_can_be_deleted(self):
+        self.client.force_login(self.user)
+        dish_type = DishType.objects.create(name='Unused dish type')
+
+        response = self.client.post(
+            reverse('kitchen:dishtype-delete', args=[dish_type.pk]),
+        )
+
+        self.assertRedirects(response, reverse('kitchen:dishtype-list'))
+        self.assertFalse(DishType.objects.filter(pk=dish_type.pk).exists())
+
     def test_dish_assign_cook_change(self):
         self.client.force_login(self.user)
         dish_type = DishType.objects.create(name='Soft drink')
