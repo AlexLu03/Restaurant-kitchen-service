@@ -137,7 +137,7 @@ class ViewsTests(TestCase):
         self.assertRedirects(response, reverse('kitchen:cook-list'))
         self.assertTrue(Cook.objects.filter(username='new_cook').exists())
         cook = Cook.objects.get(username='new_cook')
-        self.assertTrue(cook.check_password('password'))
+        self.assertTrue(cook.check_password('password123@'))
         self.assertNotEqual(cook.password, password)
 
     def test_cook_search_filters(self):

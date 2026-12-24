@@ -19,10 +19,58 @@ A Django web application for managing a restaurant kitchen menu and its cooks.
 - Django templates and Bootstrap
 - `python-dotenv` for local environment settings
 
-## How to start 
 
-### 1. Create and active a virtual environment
+## Getting started
 
-'''powershell
+### 1. Create and activate a virtual environment
+
+```powershell
 py -m venv .venv
-.venv/Scripts/activate
+.\.venv\Scripts\Activate.ps1
+```
+
+### 2. Install project dependencies
+
+```powershell
+pip install -r requirements-dev.txt
+```
+
+### 3. Configure the project
+
+Copy `.env.example` to `.env`, generate a new Django secret key,
+and fill in the local values in `.env`.
+
+### 4. Set up the database
+
+```powershell
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+### 5. Run the server
+
+```powershell
+python manage.py runserver
+```
+
+### 6. Run tests
+
+```powershell
+python manage.py test
+```
+
+### Home page
+
+![Home page](project_imgs/index_page.png)
+
+### Cooks list page
+
+![Cooks list page](project_imgs/cooks_list_page.png)
+
+### Dish list page
+
+![Dish list page](project_imgs/dish_list_page.png)
+
+### Database model
+
+![Database model](project_imgs/data_model.png)
