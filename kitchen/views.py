@@ -27,11 +27,11 @@ class CookListView(LoginRequiredMixin, generic.ListView):
     model = Cook
     context_object_name = 'cook_list'
     template_name = 'kitchen/cook_list.html'
-    paginate_by = 3
+    paginate_by = 6
 
     def get_queryset(self):
         self.search_form = CookSearchForm(self.request.GET or None)
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().order_by('username')
 
         if self.search_form.is_valid():
             username = self.search_form.cleaned_data['username']

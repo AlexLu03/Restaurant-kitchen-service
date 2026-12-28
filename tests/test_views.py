@@ -182,6 +182,33 @@ class ViewsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.context['search_form'], CookSearchForm)
 
+    def test_cook_list_paginates_and_shows_navigation(self):
+        self.client.force_login(self.user)
+        for username in ('cook_a', 'cook_b', 'cook_c'):
+            Cook.objects.create_user(
+                username=username,
+                email='{0}@example.com'.format(username),
+                password='testpass',
+            )
+
+        response = self.client.get(reverse('kitchen:cook-list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Next')
+        first_page_usernames = {
+            cook.username for cook in response.context['cook_list']
+        }
+        self.assertNotIn(self.user.username, first_page_usernames)
+
+        response = self.client.get(
+            reverse('kitchen:cook-list'),
+            {'page': 2},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.user.username)
+        self.assertContains(response, 'Prev')
+
     def test_dish_create_view(self):
         self.client.force_login(self.user)
         dish_type = DishType.objects.create(name='Main Course')
