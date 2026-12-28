@@ -2,6 +2,14 @@
 
 A Django web application for managing a restaurant kitchen menu and its cooks.
 
+## Live demo
+
+[Open the deployed project](https://restaurant-kitchen-service-i576.onrender.com/)
+
+## Demo user 
+login: demo
+password: Test
+
 ## Features
 
 - Manage cooks, dishes, and dish types.
