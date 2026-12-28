@@ -41,6 +41,10 @@
                   </form>
                 </li>
               {% endif %}
+            {% else %}
+              <li class="nav-item ml-md-3">
+                <a class="btn btn-outline-light" href="{% url 'login' %}  ">Login</a>
+              </li> 
             {% endif %}
           </ul>
         </div>
